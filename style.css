@@ -1,0 +1,321 @@
+/* 01. Design settings — change these first to restyle the whole website. */
+:root {
+  --background-color: #ffffff;
+  --text-color: #171717;
+  --secondary-color: #666662;
+  --thumbnail-color: #e5e5e5;
+  --page-padding: clamp(28px, 4.45vw, 90px);
+  --header-height: 92px;
+  --cursor-size: 11px;
+  --home-cursor-size: 30px;
+  --navigation-cursor-size: 10px;
+  --font-family: 'Google Sans', 'Arial', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1px solid var(--text-color); outline-offset: 6px; }
+
+/* 02. Navigation */
+.site-header {
+  height: var(--header-height);
+  padding: 0 var(--page-padding);
+  display: flex;
+  align-items: center;
+}
+.navigation, .navigation-pages {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.navigation { font-size: 20px; line-height: 1.2; }
+.navigation a { display: inline-flex; align-items: center; min-height: 44px; }
+.navigation a[aria-current='page'] { font-weight: 600; }
+.navigation-divider { color: var(--secondary-color); font-weight: 400; }
+.word-link { min-width: 56px; }
+.word-link > span { white-space: nowrap; }
+.navigation-dot {
+  display: inline-block;
+  width: 0;
+  height: 0.52em;
+  background: var(--text-color);
+  border-radius: 50%;
+  opacity: 0;
+  vertical-align: 0.035em;
+  transition: width 160ms ease, opacity 120ms ease;
+}
+.word-link:hover .navigation-dot,
+.word-link:focus-visible .navigation-dot {
+  width: 0.52em;
+  opacity: 1;
+}
+
+/* 03. Custom cursor. JavaScript enables it only for a real mouse. */
+#custom-cursor {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--text-color);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+  transition: width 240ms ease, height 240ms ease, opacity 180ms ease;
+}
+body.custom-cursor-active, body.custom-cursor-active * { cursor: none; }
+body.custom-cursor-active #custom-cursor { display: block; }
+/* Main page only: a larger circle, shrinking smoothly near the navigation. */
+body.is-home-page #custom-cursor {
+  width: var(--home-cursor-size);
+  height: var(--home-cursor-size);
+}
+body.is-home-page.cursor-on-nav #custom-cursor {
+  width: var(--navigation-cursor-size);
+  height: var(--navigation-cursor-size);
+}
+body.custom-cursor-active.cursor-on-word #custom-cursor { opacity: 0; }
+
+/* 04. Home */
+.page { padding-left: var(--page-padding); padding-right: var(--page-padding); }
+.home-page {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 35px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.name-floor { width: 100%; }
+#home-name {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  transform-origin: left bottom;
+  will-change: transform;
+  user-select: none; /* Swiping the name should not highlight the text. */
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-size: clamp(76px, 16.3vw, 270px);
+  font-size: min(16.3vw, 270px, 35vh);
+  line-height: 0.92;
+  letter-spacing: -0.073em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.mobile-introduction { display: none; }
+
+/* 05. Shared About / Work layout */
+.content-page { padding-top: 58px; padding-bottom: 54px; }
+.page-title {
+  font-size: clamp(48px, 4.8vw, 76px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 52px;
+}
+
+/* 06. About */
+.about-content { max-width: 540px; }
+.about-introduction { font-size: 27px; line-height: 1.36; letter-spacing: -0.035em; }
+.about-description {
+  max-width: 425px;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--secondary-color);
+}
+.about-description p + p { margin-top: 20px; }
+.contact-information { margin-top: 39px; display: grid; gap: 20px; }
+.contact-heading { display: none; }
+.contact-item { display: grid; gap: 5px; font-size: 15px; }
+.contact-label { font-size: 12px; color: var(--secondary-color); }
+.contact-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 07. Work: one large interactive project per row on every screen. */
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.project-card { min-width: 0; }
+.project-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--thumbnail-color);
+}
+.project-number { position: absolute; top: 18px; left: 20px; font-size: 11px; color: var(--secondary-color); }
+.project-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-thumbnail:has(img) .project-number { display: none; }
+.project-information {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+.project-title { font-size: 24px; font-weight: 400; letter-spacing: -0.035em; }
+.project-description { font-size: 14px; line-height: 1.4; color: var(--secondary-color); margin-top: 5px; }
+.project-link { font-size: 13px; color: var(--secondary-color); padding: 6px 0; }
+.project-link:hover, .project-link:focus-visible { color: var(--text-color); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 08. Scroll cue */
+#scroll-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 65px;
+  background: linear-gradient(to bottom, transparent, var(--background-color));
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+  transition: opacity 200ms ease;
+}
+#scroll-fade.is-visible { opacity: 1; }
+
+/* 09. Mobile design. The HTML stays the same; only the layout changes. */
+@media (max-width: 768px) {
+  :root { --page-padding: 24px; --header-height: 150px; }
+  .site-header { display: block; padding-top: 27px; }
+  .navigation { align-items: flex-start; flex-direction: column; gap: 25px; }
+  .navigation a { min-height: 40px; }
+  .brand-link { font-size: 28px; letter-spacing: -0.045em; font-weight: 400 !important; }
+  .navigation-pages { gap: 16px; padding-left: 7px; font-size: 20px; }
+  .navigation-divider { display: none; }
+  .word-link { min-width: 0; }
+  .navigation-dot { width: 0.52em; opacity: 1; }
+  .home-page { justify-content: flex-start; padding-top: clamp(110px, 17vh, 155px); padding-bottom: 48px; }
+  #home-name { font-size: min(13.4vw, 86px); line-height: 1; letter-spacing: -0.065em; }
+  .mobile-introduction { display: block; margin-top: 30px; }
+  .home-tagline { font-size: clamp(26px, 7.6vw, 34px); letter-spacing: -0.04em; line-height: 1.23; }
+  .home-description { margin-top: 24px; font-size: 16px; line-height: 1.4; color: var(--secondary-color); }
+  .content-page { padding-top: 66px; padding-bottom: 60px; }
+  .page-title { text-transform: none; font-size: 42px; font-weight: 400; margin-bottom: 48px; }
+  .about-introduction { font-size: 23px; line-height: 1.33; }
+  .desktop-break { display: none; }
+  .about-description { margin-top: 30px; font-size: 16px; line-height: 1.6; }
+  .about-description p + p { margin-top: 30px; }
+  .contact-information { margin-top: 27px; gap: 24px; }
+  .contact-heading { display: block; text-transform: uppercase; color: var(--secondary-color); font-size: 12px; font-weight: 400; }
+  .contact-item { font-size: 16px; }
+  .project-grid { row-gap: 44px; }
+  .project-number { top: 15px; left: 16px; }
+  .project-title { font-size: 19px; }
+  #scroll-fade { height: 45px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  #home-name { transform: none !important; }
+}
+
+/* 10. Live p5.js projects */
+.live-project-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+  cursor: auto;
+}
+.live-project { background: #f5f5f5; }
+.live-project-frame.fixed-size-preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+}
+/* An embedded sketch uses its own pointer, not the site's black circle. */
+body:has(.live-project:hover) #custom-cursor { opacity: 0; }
+
+/* 11. Home — HTML is the drawing surface. No canvas required. */
+.home-page { padding-top: 0; }
+.home-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+#drawing-area {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+#draw-selection {
+  position: absolute;
+  outline: 1px dashed #777;
+  background: #eee8;
+  pointer-events: none;
+  z-index: 5;
+}
+.home-work-footer button, .camera-start {
+  background: transparent; border: 0; padding: 4px 0; color: inherit; font: inherit; cursor: pointer;
+}
+.name-floor { position: relative; z-index: 6; pointer-events: none; }
+#home-name { pointer-events: auto; }
+.home-work { position: absolute; display: flex; flex-direction: column; background: white; min-width: 0; overflow: hidden; }
+.home-preview { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.home-work-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; min-height: 25px; padding: 0 4px; }
+.home-work-footer a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-work-footer button { font-size: 20px; line-height: 1; min-width: 22px; }
+.camera-start { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; text-decoration: underline; }
+/* 12. True loading state: the bold, edge-to-edge question mark pattern. */
+.question-grid {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: #c7c7c7;
+  color: #111;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 49px;
+  letter-spacing: -5px;
+  line-height: 0.76;
+  white-space: pre;
+  overflow: hidden;
+  text-indent: 0;
+  pointer-events: none;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button:focus-visible { outline: 1px solid #111; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .home-page { padding-top: 45px; }
+  .name-floor { order: 0; }
+  .mobile-introduction { order: 1; }
+  #drawing-area { order: 2; flex: none; height: 310px; margin-top: 28px; }
+  }
+
+/* Final: the empty space has no visible instructions. */
+#drawing-area:focus:not(:focus-visible) { outline: none; }
+.preview-error { position:absolute; inset:0; display:grid; place-items:center; background:#eee; font-size:13px; }
+@media (max-width: 768px) {
+  .home-page { padding-top:0; padding-bottom:32px; min-height:calc(100svh - var(--header-height)); }
+  #drawing-area { order:0; flex:1; height:auto; min-height:clamp(140px,26svh,280px); margin-top:0; }
+  .name-floor { order:1; }
+  .mobile-introduction { order:2; margin-top:25px; }
+  #home-name { font-size:min(15.2vw,86px); }
+  .home-work-footer { min-height:30px; }
+  .home-work-footer button { min-width:28px; }
+}

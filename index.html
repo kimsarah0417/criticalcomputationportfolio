@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarah Kim — Portfolio</title>
+
+  <!-- Google Sans is downloaded by the browser. The CSS has fallback fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- defer keeps the scripts in order and waits until the HTML is ready. -->
+  <script defer src="about.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="work.js"></script>
+  <script defer src="home.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <!-- The circle follows the mouse. It is decorative, not a button. -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="brand-link" href="#home" data-page="home">Sarah Kim</a>
+      <div class="navigation-pages">
+        <span class="navigation-divider" aria-hidden="true">|</span>
+        <a class="word-link" href="#about" data-page="about" aria-label="About">
+          <span aria-hidden="true">ab<span class="navigation-dot"></span>ut</span>
+        </a>
+        <span class="navigation-divider" aria-hidden="true">|</span>
+        <a class="word-link" href="#work" data-page="work" aria-label="Work">
+          <span aria-hidden="true">w<span class="navigation-dot"></span>rk</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- MAIN PAGE -->
+    <section id="home-page" class="page home-page" aria-labelledby="home-name">
+      <div class="home-content">
+        <div id="drawing-area" aria-label="Interactive space. Press Enter to create a project." tabindex="0">
+          <div id="draw-selection" hidden></div>
+        </div>
+        <span id="home-status" role="status" class="sr-only"></span>
+        <div class="name-floor"><h1 id="home-name">Sarah Kim</h1></div>
+        <div class="mobile-introduction">
+          <p class="home-tagline">I turn questions<br>into interactions.</p>
+          <p class="home-description">Exploring people, objects,<br>and digital worlds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about-page" class="page content-page" aria-labelledby="about-title" hidden>
+      <h1 id="about-title" class="page-title">About</h1>
+      <div class="about-content">
+        <p class="about-introduction">Hi, I’m Sarah.<br>I’m a designer exploring<br class="desktop-break"> how technology can feel more human.</p>
+        <div class="about-description">
+          <p>I study Design &amp; Technology at Parsons in New York. My work moves between physical objects, interactive experiences, and creative coding.</p>
+          <p>I like turning a small question into something people can touch, try, and respond to.</p>
+        </div>
+        <div class="contact-information">
+          <h2 class="contact-heading">Let’s connect</h2>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a id="email-link" href="mailto:kims506@newschool.edu">kims506@newschool.edu</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">GitHub</span>
+            <span id="github-link">@your-username</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK PAGE: work.js fills the vertical gallery using the template below. -->
+    <section id="work-page" class="page content-page" aria-labelledby="work-title" hidden>
+      <h1 id="work-title" class="page-title">Work</h1>
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+
+    <template id="project-template">
+      <article class="project-card">
+        <div class="project-thumbnail">
+          <span class="project-number"></span>
+        </div>
+        <div class="project-information">
+          <div>
+            <h2 class="project-title"></h2>
+            <p class="project-description"></p>
+          </div>
+          <a class="project-link" hidden>Open project ↗</a>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <!-- Visible only when there is more content below the viewport. -->
+  <div id="scroll-fade" aria-hidden="true"></div>
+</body>
+</html>
